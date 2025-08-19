@@ -26,7 +26,6 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 .navbar-container {
@@ -113,6 +112,7 @@ body {
   border: 1px solid #333;
   padding: 0.5rem 4rem;
   border-radius: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   cursor: pointer;
 }
 
@@ -122,6 +122,12 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
+}
+
+.About .about-image {
+  border-radius: 10px 10px 70px 10px;
+  box-shadow: 0 2px 2px rgba(43, 43, 43, 0.05);
+  transition: transform 0.3s ease;
 }
 
 .About .ring {
@@ -243,6 +249,12 @@ body {
   gap: 2.5rem;
 }
 
+.Work .ring-image{
+  border-radius: 10px 70px 10px 70px;
+  box-shadow: 0 2px 2px rgba(43, 43, 43, 0.05);
+  transition: transform 0.3s ease;
+}
+
 .Contact{
   position: relative;
   display: flex;
@@ -252,9 +264,13 @@ body {
   gap: 10rem;
   margin:10rem 15rem;
   height: 90vh;
-  background-color: #999;
-  border: 1px solid #4b4b4b79;
+  background: rgba(255, 255, 255, 0.25); /* glassy */
   border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
   padding: 4rem 6rem;
 }
 
@@ -262,6 +278,16 @@ body {
   position: absolute;
   bottom: 0;
   left: 0;
+  z-index: -10;
+  filter: blur(0px);
+}
+
+.Contact .little-stars-image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  filter: blur(1px);
 }
 
 .Contact .text-container {
@@ -314,6 +340,38 @@ body {
   display: flex;
   align-items: center;
   gap: 0.2rem;
+}
+
+.booking-water-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  background: radial-gradient(ellipse at 50% 80%, rgba(173,216,230,0.5) 0%, rgba(255,255,255,0.2) 80%, transparent 100%);
+  filter: blur(12px);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 0;
+  animation: waterLightMove 4s infinite linear alternate;
+}
+
+@keyframes waterLightMove {
+  0% {
+    background-position: 50% 80%;
+    opacity: 0.7;
+    filter: blur(12px);
+  }
+  50% {
+    background-position: 60% 90%;
+    opacity: 1;
+    filter: blur(16px);
+  }
+  100% {
+    background-position: 40% 70%;
+    opacity: 0.7;
+    filter: blur(12px);
+  }
 }
 
 @media (max-width: 600px) {

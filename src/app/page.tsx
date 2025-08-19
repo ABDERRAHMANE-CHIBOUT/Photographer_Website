@@ -1,8 +1,20 @@
 "use client";
+import Link from 'next/link';
 import Image from 'next/image';
+import 'aos/dist/aos.css';
+import AOS from 'aos';
+import { useEffect } from 'react';
 
 
 export default function Home() {
+  useEffect(() => {
+    AOS.init({
+      duration: 1200,
+      easing: 'ease-in-out',
+      once: false,
+    });
+  }, []);
+
   return(
     <>
       <div className="landing-page">
@@ -14,26 +26,26 @@ export default function Home() {
           <nav className="navbar">
             <a href="#about-section"><p>About</p></a>
             <a href="#work-section"><p>Work</p></a>
-            <a href="#contact-section"><p>Contact</p></a>
+            <a href="#contact-section"><p>Book</p></a>
           </nav>
         </header>
 
         {/* Home Section */}
-        <section className="home">
+        <section className="home" data-aos="fade-up" data-aos-delay="100">
           <Image className='flower-image' src="/flower.png" alt="flower" width={300} height={200} />
+          <Image className='img_frame' src="/img_frame.png" alt="img_frame" width={400} height={200} />
           <Image className='little-stars-image' src="/little_stars.png" alt="little_stars" width={400} height={200} />          
           <Image className='little-stars-image2' src="/little_stars.png" alt="little_stars" width={400} height={200} />
-          <Image className='img_frame' src="/img_frame.png" alt="img_frame" width={400} height={200} />
           <div className='text-container' >
             <p>Capture The Moment <br /> Make Your Day Unforgettable</p>
-            <div className='contact-us' onClick={() => {}}>
-              <p>Contact us</p>
-            </div>
+            <Link href="/booking" className="contact-us">
+              <p>Make a Book</p>
+            </Link>
           </div>
         </section>
 
         {/* About Section */}
-        <section className="About" id="about-section">
+        <section className="About" id="about-section" data-aos="fade-up" data-aos-delay="100">
           <Image className='ring' src="/ring.png" alt="ring" width={40} height={40} />
           <div className='about-container'>
             <div className='about-text'>
@@ -47,7 +59,7 @@ export default function Home() {
         </section>
 
         {/* Work Section */}
-        <section className="Work" id="work-section">
+        <section className="Work" id="work-section" data-aos="fade-up" data-aos-delay="200">
           <Image className='flower2' src="/flower2.png" alt="flower" width={400} height={450} />
           <Image className='little-stars-image' src="/little_stars.png" alt="little_stars" width={400} height={200} />          
           <Image className='little-stars-image2' src="/little_stars.png" alt="little_stars" width={400} height={200} />
@@ -56,19 +68,21 @@ export default function Home() {
           <div className='image-container'>
             <Image className='more-image' src="/more.png" alt="more" width={40} height={40} onClick={() => {}}/>
             <div className='ring-images'>
-              <Image src="/ring_img1.png" alt="ring" width={200} height={350} />
-              <Image src="/ring_img2.png" alt="ring" width={200} height={350} />
-              <Image src="/ring_img3.png" alt="ring" width={200} height={350} />
+              <Image className='ring-image' src="/ring_img1.png" alt="ring" width={200} height={350} />
+              <Image className='ring-image' src="/ring_img2.png" alt="ring" width={200} height={350} />
+              <Image className='ring-image' src="/ring_img3.png" alt="ring" width={200} height={350} />
             </div>            
             <Image className='more-image' id='more-image2' src="/more.png" alt="more" width={40} height={40} onClick={() => {}}/>
           </div>
         </section>
 
         {/* Contact Section */}
-        <section className="Contact" id="contact-section">
+        <section className="Contact" id="contact-section" data-aos="fade-up" data-aos-delay="300">
           <Image className='flower' src="/flower2.png" alt="flower" width={400} height={200} />
           <div className='text-container'>
-            <p>Contact Us</p>
+            <Link href="/booking" className="contact-us">
+              <p>Book Now</p>
+            </Link>
           </div>
           <div className='description'>
             <p>
