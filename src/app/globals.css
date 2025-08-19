@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #f4e5db;
+    --foreground: #000000;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 12vh;
+  padding: 2rem 6rem;
+}
+.navbar-logo h1 {
+  font-family: "Fleur De Leah", cursive;
+  font-size: 3rem;
+  cursor: pointer;
+}
+
+
+
+.navbar {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1rem;
+  font-family: 'Libre Caslon Text', serif;
+}
+
+.navbar p{
+  cursor: pointer;
+}
+
+.home .flower-image {
+  position: inherit;
+  top: 0%;
+  z-index: 1;
+}
+
+.home .little-stars-image {
+  position: absolute;
+  top: 0%;
+  right: 0%;
+  z-index: 1;
+}
+
+.home .little-stars-image2 {
+  position: absolute;
+  top: 60%;
+  left: 0%;
+  z-index: 1;
+}
+.home .img_frame {
+  position: absolute;
+  top: 20%;
+  right: 12%;
+  z-index: -1;
+}
+
+.home {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 90vh; /* or desired height */
+}
+
+.home .text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  font-size: 2.5rem;
+  font-family: 'Libre Caslon Text', serif;
+  text-align: center;
+  color: #333;
+}
+
+.home .text-container .contact-us {
+  font-size: 1rem;
+  font-family: 'Libre Caslon Text', serif;
+  text-align: center;
+  color: #333;
+  border: 1px solid #333;
+  padding: 0.5rem 4rem;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.About {
+  position: relative; /* Ensure absolute children are positioned relative to this */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.About .ring {
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+
+.about-container {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 80%;
+  gap: 10rem;
+}
+
+.about-text{
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.About p{
+  font-size: 1rem;
+  font-family: sans-serif;
+  text-align: center;
+  color: #555;
+  text-align: left;
+}
+
+#about-name {
+  text-align: left;
+  font-family: 'Libre Caslon Text', serif;
+  font-weight: bold;
+  font-size: 2rem;
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+.About .flower2 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.Work {
+  position: relative; /* Ensure absolute children are positioned relative to this */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6rem;
+  height: 100vh;
+}
+
+.Work .little-stars-image {
+  position: absolute;
+  top: -40%;
+  left: 0;
+  z-index: -1;
+}
+
+.Work .little-stars-image2 {
+  position: absolute;
+  bottom: -20px;
+  right: 0;
+  z-index: -1;
+}
+
+.Work .flower2 {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  transform: rotateY(180deg);
+  z-index: -1;
+}
+
+.Work p{
+  margin-left: 120px;
+  align-self: flex-start;
+  font-size: 1rem;
+  font-family: sans-serif;
+  text-align: left;
+  color: #555;
+}
+
+.Work #collection {
+  align-self: flex-start;
+  font-size: 2.5rem;
+  font-family: 'Libre Caslon Text', serif;
+  text-align: left;
+  margin: 0.5rem 0;
+  margin-left: 120px;
+  color: #333;
+}
+
+.Work .image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 4rem;
+  margin-top: 4rem;
+}
+
+.Work .more-image {
+  cursor: pointer;
+}
+
+.Work #more-image2 {
+  transform: rotateY(180deg);
+}
+
+.Work .ring-images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 2.5rem;
+}
+
+.Contact{
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10rem;
+  margin:10rem 15rem;
+  height: 90vh;
+  background-color: #999;
+  border: 1px solid #4b4b4b79;
+  border-radius: 20px;
+  padding: 4rem 6rem;
+}
+
+.Contact .flower{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.Contact .text-container {
+  font-size: 2rem;
+  font-family: 'Libre Caslon Text', serif;
+  color: #222;
+  text-align: center;
+}
+
+.Contact .description {
+  font-size: 1rem;
+  font-family: sans-serif;
+  color: #555;
+  text-align: left;
+}
+
+.footer {
+  background-color: var(--foreground);
+  color: var(--background);
+  text-align: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+.flower3 {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.footer-text {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.footer-decoration {
+  height: 1px;
+  background-color: #e0e0e079;
+  margin: 1rem 12rem;
+}
+
+.footer .navbar p{
+  color: #999;
+}
+
+.footer .navbar a{
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+@media (max-width: 600px) {
+  .footer-decoration {
+    margin: 1rem 2rem;
+  }
+}
